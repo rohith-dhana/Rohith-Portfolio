@@ -209,24 +209,71 @@ header {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 38px;
+    border-top: 1px solid var(--border);
 }
 
 .skill-card {
-    padding: 22px;
-    text-align: center;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    transition: 0.3s;
+    padding: 30px 25px;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 400;
+    transition: none;
+}
+
+.skill-card:first-child {
+    padding-left: 0;
+}
+
+.skill-card:last-child {
+    border-right: none;
+    padding-right: 0;
 }
 
 .skill-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-5px);
+    transform: none;
+    border-color: var(--border);
+}
+
+.skill-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.skill-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.skill-card p {
+    max-width: none;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 400;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.skill-card p:last-child {
+    margin-bottom: 10px;
 }
 
 /* PROJECTS */
@@ -337,7 +384,29 @@ footer {
     }
 
     .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skill-card {
+        padding: 25px 18px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .skill-card:first-child {
+        padding-left: 0;
+    }
+
+    .skill-card:last-child {
+        padding-right: 18px;
+    }
+
+    .skill-card:nth-child(2) {
+        border-right: none;
+    }
+
+    .skill-card h3 {
+        font-size: 16px;
+        white-space: normal;
     }
 
     .projects-grid {
@@ -353,11 +422,21 @@ footer {
     .skills-grid {
         grid-template-columns: 1fr;
     }
+
+    .skill-card,
+    .skill-card:first-child,
+    .skill-card:last-child {
+        padding: 22px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .skill-card h3 {
+        font-size: 17px;
+    }
 }
 
-/* ===================================
-   SCROLL REVEAL ANIMATIONS
-=================================== */
+/* SCROLL REVEAL ANIMATIONS */
 
 .reveal {
     opacity: 0;
